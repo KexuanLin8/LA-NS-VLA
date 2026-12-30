@@ -18,16 +18,11 @@
 
 ## Demo Video
 
-<div align="center">
-  <a href="assets/demo.mp4" title="Watch the full narrated demo video (2m 51s, 1080p)">
-    <img src="assets/demo_preview.gif" alt="LA-NS-VLA Physical SO-101 Closed-Loop Demo Preview" width="88%" />
-  </a>
-  <br />
-  <sub>
-    <b>Click the preview above</b> to watch the full narrated 2m 51s HD demo (simulation + 3B &pi;<sub>0.5</sub> + physical 6-DoF SO-101):
-    <a href="assets/demo.mp4"><code>assets/demo.mp4</code></a>
-  </sub>
-</div>
+https://github.com/user-attachments/assets/31616152-c466-43a3-a132-df4b26c4febf
+
+<p align="center">
+  <sub>Full narrated HD demo covering LIBERO simulation, 3B &pi;<sub>0.5</sub> scaling, and physical 6-DoF SO-101 closed-loop deployment (2m 51s · <a href="assets/demo.mp4">download 1080p MP4</a>).</sub>
+</p>
 
 ---
 
@@ -289,7 +284,6 @@ Additional real-robot evaluation utilities:
 LA-NS-VLA/
 ├── assets/                          # Architecture diagrams, result plots & narrated demo video
 │   ├── demo.mp4                     # Full narrated 2m 51s HD demo video
-│   ├── demo_preview.gif             # Looping SO-101 real-robot preview
 │   ├── overview.png                 # End-to-end LA-NS-VLA framework overview
 │   ├── smolvla_pareto.png           # SmolVLA LIBERO-Spatial vs. VLM retention Pareto frontier
 │   ├── pi05_scaling.png             # 3B pi_0.5 layerwise CKA drift & Pareto frontier
