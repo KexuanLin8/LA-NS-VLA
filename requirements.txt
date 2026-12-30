@@ -1,0 +1,24 @@
+# Core library & testing
+torch>=2.4.0
+numpy>=1.26.0
+scipy>=1.11.0
+pyyaml>=6.0
+pillow>=10.0.0
+tqdm>=4.66.0
+pytest>=8.0.0
+
+# VLM / VLA calibration, training & multimodal evaluation
+transformers>=4.49.0
+datasets>=3.0.0
+accelerate>=1.0.0
+safetensors>=0.4.5
+huggingface_hub>=0.26.0
+einops>=0.8.0
+
+# Optional: real-robot SO-101 capture & control
+# opencv-python>=4.10.0
+# pyserial>=3.5
+# av>=12.0.0
+#
+# Install LeRobot and LIBERO separately (see README.md):
+#   pip install "lerobot[smolvla,libero]"

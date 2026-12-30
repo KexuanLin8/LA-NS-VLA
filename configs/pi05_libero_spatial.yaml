@@ -1,0 +1,40 @@
+# LA-NS-VLA Configuration: pi_0.5 (PaliGemma-3B) on LIBERO-Spatial
+
+backbone:
+  policy_id: lerobot/pi05_base
+  processor_id: google/paligemma-3b-pt-224
+  num_vlm_layers: 18
+  target_projections: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+calibration:
+  dataset: HuggingFaceM4/the_cauldron
+  dataset_config: vsr
+  num_samples: 512
+  max_tokens_per_layer: 65536
+  top_k: 256
+  output: ./outputs/calibration/pi05_cov_vsr_k256.pt
+
+la_ns_vla:
+  projector_mode: soft
+  lambda_scale_mode: mean_eig
+  lambda_mode: adaptive
+  lambda_base: 0.05            # tau_0
+  energy_threshold: 0.95       # gamma
+  lora_r: 16
+  lora_alpha: 32.0
+
+training:
+  dataset_repo_id: lerobot/libero_spatial_image
+  rename_map: '{"observation.images.wrist_image": "observation.images.image2"}'
+  steps: 15000
+  batch_size: 8
+  grad_accum_steps: 2          # effective batch size = 16
+  lr: 1.0e-4
+  weight_decay: 1.0e-2
+  warmup_steps: 1000
+  grad_clip: 1.0
+  bf16: true
+  gradient_checkpointing: true
+  seed: 42
+  save_freq: 5000
+  output_dir: ./outputs/pi05_libero_spatial/la_ns_vla

@@ -1,0 +1,38 @@
+# LA-NS-VLA Configuration: SmolVLA (0.45B) on LIBERO-Spatial
+
+backbone:
+  policy_id: lerobot/smolvla_base
+  vlm_id: HuggingFaceTB/SmolVLM2-500M-Video-Instruct
+  num_vlm_layers: 16
+  target_projections: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+calibration:
+  dataset: HuggingFaceM4/the_cauldron
+  dataset_config: vsr          # or cross-dataset VQAv2
+  num_samples: 512
+  max_tokens_per_layer: 65536
+  top_k: 512
+  output: ./outputs/calibration/smolvlm_cov_vsr_k512.pt
+
+la_ns_vla:
+  projector_mode: soft         # soft | hard
+  lambda_scale_mode: mean_eig  # scale-invariant mean-eigenvalue normalization
+  lambda_mode: adaptive        # depth- and effective-rank-aware damping
+  lambda_base: 0.05            # tau_0
+  energy_threshold: 0.95       # gamma
+  lora_r: 16
+  lora_alpha: 32.0
+
+training:
+  dataset_repo_id: lerobot/libero_spatial_image
+  rename_map: '{"observation.images.wrist_image": "observation.images.image2"}'
+  steps: 20000
+  batch_size: 16
+  lr: 1.0e-4
+  weight_decay: 1.0e-2
+  warmup_steps: 500
+  grad_clip: 10.0
+  bf16: true
+  seed: 42
+  save_freq: 5000
+  output_dir: ./outputs/smolvla_libero_spatial/la_ns_vla
